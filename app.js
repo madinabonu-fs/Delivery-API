@@ -4,10 +4,16 @@ const express = require("express")
 const authRouter = require('./routes/authRoutes')
 const courierRouter = require('./routes/courierRoutes')
 const orderRouter = require('./routes/orderRoutes')
+const cors = require("cors")
 
 const app = express()
 
 app.use(express.json())
+app.use(
+    cors({
+        origin: ["http://localhost:5173"]
+    })
+)
 connectDB()
 
 app.use(authRouter)

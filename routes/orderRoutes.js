@@ -11,8 +11,8 @@ orderRouter.get('/', orderController.getAllOrders)
 orderRouter.get('/stats', roleMiddleware('admin','manager'), orderController.getOrderStats)
 orderRouter.get('/:id', orderController.getOrderById)
 
-orderRouter.post('/', roleMiddleware('admin','manager'), orderController.createOrder)
-orderRouter.put('/:id', roleMiddleware('admin','manager'), orderController.updateOrder)
-orderRouter.delete('/:id', roleMiddleware('admin'), orderController.deleteOrder)
+orderRouter.post('/', orderController.createOrder)
+orderRouter.put('/:id', orderController.updateOrder)
+orderRouter.delete('/:id', orderController.deleteOrder)
 
 module.exports = orderRouter
