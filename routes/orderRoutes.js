@@ -5,7 +5,7 @@ const {authMiddleware} = require('../middlewares/authMiddleware')
 const {roleMiddleware} = require('../middlewares/roleMiddleware')
 const {orderSchema} = require('../validators/orderValidator')
 
-orderRouter.use(authMiddleware)
+// orderRouter.use(authMiddleware)
 
 orderRouter.get('/', orderController.getAllOrders)
 orderRouter.get('/stats', roleMiddleware('admin','manager'), orderController.getOrderStats)

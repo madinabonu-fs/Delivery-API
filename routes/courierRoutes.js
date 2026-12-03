@@ -4,7 +4,7 @@ const courierController = require('../controller/courierController')
 const {authMiddleware} = require('../middlewares/authMiddleware')
 const {roleMiddleware} = require('../middlewares/roleMiddleware')
 
-courierRouter.use(authMiddleware)
+// courierRouter.use(authMiddleware)
 
 courierRouter.get('/', courierController.getAllCouriers)
 courierRouter.get('/:id', courierController.getCourierById)
